@@ -34,6 +34,23 @@ function getUsers(callback) {
     );
 }
 
+function getUserById(id, callback){
+
+    const sql =
+        "SELECT * FROM users WHERE userID = ?";
+
+    connection.execute(
+        sql,
+        [id],
+        function(err, results, fields){
+
+            callback(results[0]);
+
+        }
+    );
+
+}
+
 function addUser(user, callback) {
 
     const sql =
@@ -76,6 +93,30 @@ function deleteUser(userID, callback) {
     );
 }
 
+function updateUser(id, userData, callback){
+
+    const sql =
+        "UPDATE users " +
+        "SET fname=?, lname=?, username=?, passwd=? " +
+        "WHERE userID=?";
+
+    connection.execute(
+        sql,
+        [
+            userData.fname,
+            userData.lname,
+            userData.username,
+            userData.password,
+            id
+        ],
+        function(err, results, fields){
+
+            callback(results);
+
+        }
+    );
+
+}
 
 module.exports = { getUsers, addUser, deleteUser };
 

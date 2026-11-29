@@ -1,0 +1,33 @@
+<form
+    action="/users/<%= user.userID %>"
+    method="post">
+
+    <label>First Name</label>
+    <input
+        type="text"
+        name="fname"
+        value="<%= user.fname %>">
+
+    <label>Last Name</label>
+    <input
+        type="text"
+        name="lname"
+        value="<%= user.lname %>">
+
+    <label>User Name</label>
+    <input
+        type="text"
+        name="username"
+        value="<%= user.username %>">
+
+    <label>Password</label>
+    <input
+        type="text"
+        name="password"
+        value="<%= user.passwd %>">
+
+    <button type="submit">
+        Update User
+    </button>
+
+</form>

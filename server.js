@@ -23,6 +23,16 @@ app.get("/addUser", function(req, res) {
 
 });
 
+app.get("/users/:id/edit", function(req, res){
+
+    userDB.getUserById(req.params.id, function(user){
+
+        res.render("updateUser", { user: user });
+
+    });
+
+});
+
 app.post("/users", function (req, res) {
     userDB.addUser(req.body, function (data) {
         console.log(data);
@@ -36,6 +46,19 @@ app.post("/users/:id/delete", function(req, res) {
 
         res.redirect("/");
     });
+
+});
+
+app.post("/users/:id", function(req, res){
+
+    userDB.updateUser(
+        req.params.id,
+        req.body,
+        function(data){
+
+            res.redirect("/");
+
+        });
 
 });
 
